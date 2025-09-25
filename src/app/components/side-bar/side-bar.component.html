@@ -1,0 +1,488 @@
+<div class="sidebar">
+  <button class="btn" (click)="toggleMenu('widgets')">Widgets</button>
+
+  <!-- Chart Menu -->
+  <div *ngIf="activeMenu === 'widgets'" class="submenu">
+    <button class="btn-sub" (click)="selectChart('pie')">Pie Chart</button>
+    <button class="btn-sub" (click)="selectChart('column')">Column Chart</button>
+    <button class="btn-sub" (click)="selectChart('donut')">Donut Chart</button>
+    <button class="btn-sub" (click)="selectChart('sunburst')">Sunburst Chart</button>
+    <button class="btn-sub" (click)="selectChart('bar')">Bar Chart</button>
+    <button class="btn-sub" (click)="selectChart('treemap')">Treemap Chart</button>
+    <button class="btn-sub" (click)="selectChart('funnel')">Funnel Chart</button>
+    <button class="btn-sub" (click)="selectChart('area')">Area Chart</button>
+    <button class="btn-sub" (click)="selectChart('histogram')">Histogram Chart</button>
+    <button class="btn-sub" (click)="selectChart('waterfall')">Waterfall Chart</button>
+    <button class="btn-sub" (click)="selectChart('pareto')">Pareto Chart</button>
+    <button class="btn-sub" (click)="selectChart('bullet')">Bullet Chart</button>
+    <button class="btn-sub" (click)="selectChart('bubble')">Bubble Chart</button>
+    <button class="btn-sub" (click)="selectChart('table')">Table Chart</button>
+    <button class="btn-sub" (click)="selectChart('solidgauge')">Solid Gauge Chart</button>
+    <button class="btn-sub" (click)="selectChart('sankey')">Sankey Chart</button>
+    <button class="btn-sub" (click)="selectChart('boxplot')">Box Plot Chart</button>
+    <button class="btn-sub" (click)="selectChart('scatterplot')">Scatter Plot Chart</button>
+    <button class="btn-sub" (click)="selectChart('wordcloud')">Word Cloud Chart</button>
+    <button class="btn-sub" (click)="selectChart('combination')">Combination Chart</button>
+    <button class="btn-sub" (click)="selectChart('line')">Line Chart</button>
+    <button class="btn-sub" (click)="selectChart('stacked-column')">Stacked Column Chart</button>
+  </div>
+
+  <!-- Formatter -->
+  <div *ngIf="selectedChartType" class="formatter">
+    <h3>{{ selectedChartType | titlecase }} Formatter</h3>
+
+    <!-- Title -->
+    <!-- Title -->
+    <div class="form-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="titleEnabled" (change)="onToggleTitle()" />
+        Enable Title
+      </label>
+
+      <div *ngIf="titleEnabled" class="input-group">
+        <!-- Title Input -->
+        <input type="text" [(ngModel)]="titleText" placeholder="Enter Title" class="form-input" />
+
+        <!-- Font Family -->
+        <select [(ngModel)]="titleFontFamily" class="form-input">
+          <option value="Arial">Arial</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+        </select>
+
+        <!-- Font Size -->
+        <input type="number" [(ngModel)]="titleFontSize" min="8" max="48" />
+
+        <!-- Font Color -->
+        <input type="color" [(ngModel)]="titleColor" class="color-input" />
+
+        <!-- Formatting Buttons -->
+        <div class="format-buttons">
+          <button type="button" (click)="toggleBold()" [class.active]="titleBold">B</button>
+          <button type="button" (click)="toggleItalic()" [class.active]="titleItalic"><i>I</i></button>
+          <button type="button" (click)="toggleUnderline()" [class.active]="titleUnderline"><u>U</u></button>
+        </div>
+
+        <!-- Alignment -->
+        <div class="alignment-buttons">
+          <button type="button" (click)="setAlignment('start')" [class.active]="titleAlign==='start'">Left</button>
+          <button type="button" (click)="setAlignment('middle')" [class.active]="titleAlign==='middle'">Center</button>
+          <button type="button" (click)="setAlignment('end')" [class.active]="titleAlign==='end'">Right</button>
+        </div>
+
+        <!-- Border Options -->
+        <div class="border-options">
+          <label>
+            <input type="checkbox" [(ngModel)]="titleBorderEnabled" />
+            Enable Border
+          </label>
+          <div *ngIf="titleBorderEnabled">
+            <input type="color" [(ngModel)]="titleBorderColor" />
+            <input type="number" [(ngModel)]="titleBorderWidth" min="1" max="10" />
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <button (click)="applyTitle()" class="apply-btn">Apply</button>
+        <button (click)="resetTitleFormatting()" class="reset-btn">Reset to Default</button>
+      </div>
+    </div>
+
+
+    <!-- Subtitle -->
+    <div class="form-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="subTitleEnabled" (change)="onToggleSubtitle()" />
+        Enable Subtitle
+      </label>
+
+      <div *ngIf="subTitleEnabled" class="input-group">
+        <!-- Subtitle Input -->
+        <input type="text" [(ngModel)]="subTitleText" placeholder="Enter Subtitle" />
+
+        <!-- Font Family -->
+        <select [(ngModel)]="subTitleFontFamily">
+          <option value="Arial">Arial</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Times New Roman">Times New Roman</option>
+        </select>
+
+        <!-- Font Size -->
+        <input type="number" [(ngModel)]="subTitleFontSize" min="8" max="48" />
+        <input type="color" [(ngModel)]="subTitleColor" />
+
+        <!-- Formatting -->
+        <button (click)="toggleSubBold()" [class.active]="subTitleBold">B</button>
+        <button (click)="toggleSubItalic()" [class.active]="subTitleItalic"><i>I</i></button>
+        <button (click)="toggleSubUnderline()" [class.active]="subTitleUnderline"><u>U</u></button>
+
+        <!-- Alignment -->
+        <button (click)="setSubAlignment('start')" [class.active]="subTitleAlign==='start'">Left</button>
+        <button (click)="setSubAlignment('middle')" [class.active]="subTitleAlign==='middle'">Center</button>
+        <button (click)="setSubAlignment('end')" [class.active]="subTitleAlign==='end'">Right</button>
+
+        <!-- Border Options -->
+        <div class="border-options">
+          <label>
+            <input type="checkbox" [(ngModel)]="subTitleBorderEnabled" />
+            Enable Border
+          </label>
+          <div *ngIf="subTitleBorderEnabled">
+            <input type="color" [(ngModel)]="subTitleBorderColor" />
+            <input type="number" [(ngModel)]="subTitleBorderWidth" min="1" max="10" />
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <button (click)="applySubtitle()">Apply</button>
+        <button (click)="resetSubtitleFormatting()" class="reset-btn">Reset to Default</button>
+      </div>
+    </div>
+
+
+    <!-- Data Labels -->
+    <div class="form-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="dataLabelsEnabled" (change)="onToggleDataLabels()" />
+        Enable Data Labels
+      </label>
+
+      <div *ngIf="dataLabelsEnabled" class="input-group">
+        <select [(ngModel)]="dataLabelFontFamily" class="form-input">
+          <option value="Arial">Arial</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+        </select>
+
+        <input type="number" [(ngModel)]="dataLabelFontSize" min="8" max="48" class="form-input number-input" />
+        <input type="color" [(ngModel)]="dataLabelColor" class="color-input"/>
+
+        <div class="format-buttons">
+      <button type="button" (click)="onToggleDataLabelBold()" [class.active]="dataLabelBold">B</button>
+      <button type="button" (click)="onToggleDataLabelItalic()" [class.active]="dataLabelItalic"><i>I</i></button>
+      <button type="button" (click)="onToggleDataLabelUnderline()" [class.active]="dataLabelUnderline"><u>U</u></button>
+
+      <button (click)="applyDataLabels()" class="apply-btn">Apply</button>
+    </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <!-- Legend -->
+<div class="form-section">
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="legendEnabled" (change)="onToggleLegend()" />
+    Enable Legend
+  </label>
+
+  <div *ngIf="legendEnabled" class="input-group">
+    <select [(ngModel)]="legendFontFamily" class="form-input">
+      <option value="Arial">Arial</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+
+    <input type="number" [(ngModel)]="legendFontSize" min="8" max="48" class="form-input number-input" />
+    <input type="color" [(ngModel)]="legendColor" class="color-input" />
+
+    <div class="format-buttons">
+      <button type="button" (click)="toggleLegendBold()" [class.active]="legendBold">B</button>
+      <button type="button" (click)="toggleLegendItalic()" [class.active]="legendItalic"><i>I</i></button>
+      <button type="button" (click)="toggleLegendUnderline()" [class.active]="legendUnderline"><u>U</u></button>
+    </div>
+
+    <label class="checkbox-label">
+      <input type="checkbox" [(ngModel)]="legendBorderEnabled" />
+      Border
+    </label>
+    <div *ngIf="legendBorderEnabled" class="input-group">
+      <input type="color" [(ngModel)]="legendBorderColor" class="color-input" />
+      <input type="number" [(ngModel)]="legendBorderWidth" min="1" max="10" class="form-input number-input" />
+    </div>
+
+    <button (click)="applyLegend()" class="apply-btn">Apply</button>
+    <button (click)="resetLegendFormatting()" class="reset-btn">Reset</button>
+  </div>
+</div>
+
+
+
+    <!-- Tooltip -->
+    <div class="form-section">
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="tooltipEnabled" (change)="onToggleTooltip()" />
+    Enable Tooltip
+  </label>
+
+  <div *ngIf="tooltipEnabled" class="input-group">
+    <!-- Font Configuration -->
+    <div class="tooltip-font-config">
+      <h4>Font Settings</h4>
+      
+      <!-- Font Family -->
+      <select [(ngModel)]="tooltipFontFamily" class="form-input">
+        <option value="Arial">Arial</option>
+        <option value="Verdana">Verdana</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Helvetica">Helvetica</option>
+      </select>
+
+      <!-- Font Size -->
+      <input type="number" [(ngModel)]="tooltipFontSize" min="8" max="24" 
+             placeholder="Font Size" class="form-input number-input" />
+
+      <!-- Font Color -->
+      <input type="color" [(ngModel)]="tooltipColor" class="color-input" />
+
+      <!-- Font Formatting -->
+      <div class="format-buttons">
+        <button type="button" (click)="onToggleTooltipBold()" [class.active]="tooltipBold">
+          <strong>B</strong>
+        </button>
+        <button type="button" (click)="onToggleTooltipItalic()" [class.active]="tooltipItalic">
+          <em>I</em>
+        </button>
+        <button type="button" (click)="onToggleTooltipUnderline()" [class.active]="tooltipUnderline">
+          <u>U</u>
+        </button>
+      </div>
+    </div>
+
+    <!-- Background Configuration -->
+    <div class="tooltip-bg-config">
+      <h4>Background Settings</h4>
+      
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="tooltipBgEnabled" />
+        Enable Background
+      </label>
+
+      <div *ngIf="tooltipBgEnabled" class="bg-controls">
+        <input type="color" [(ngModel)]="tooltipBgColor" class="color-input" />
+        <label>Background Color</label>
+      </div>
+    </div>
+
+    <!-- Border Configuration -->
+    <div class="tooltip-border-config">
+      <h4>Border Settings</h4>
+      
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="tooltipBorderEnabled" />
+        Enable Border
+      </label>
+
+      <div *ngIf="tooltipBorderEnabled" class="border-controls">
+        <input type="color" [(ngModel)]="tooltipBorderColor" class="color-input" />
+        <input type="number" [(ngModel)]="tooltipBorderWidth" min="1" max="5" 
+               placeholder="Width" class="form-input number-input" />
+      </div>
+    </div>
+
+    <!-- Number Formatting -->
+    <div class="tooltip-number-config">
+      <h4>Number Format</h4>
+      
+      <div class="number-format-controls">
+        <label>Decimal Places:</label>
+        <input type="number" [(ngModel)]="tooltipDecimalPlaces" min="0" max="10" 
+               class="form-input number-input" />
+        
+        <label>Display Unit:</label>
+        <select [(ngModel)]="tooltipDisplayUnit" class="form-input">
+          <option value="">None</option>
+          <option value="%">Percentage (%)</option>
+          <option value="$">Dollar ($)</option>
+          <option value="€">Euro (€)</option>
+          <option value="£">Pound (£)</option>
+          <option value="¥">Yen (¥)</option>
+          <option value="K">Thousands (K)</option>
+          <option value="M">Millions (M)</option>
+          <option value="B">Billions (B)</option>
+          <option value="units">Units</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="tooltip-actions">
+      <button (click)="applyTooltipConfig()" class="apply-btn">Apply Tooltip Settings</button>
+      <button (click)="resetTooltipFormatting()" class="reset-btn">Reset to Default</button>
+    </div>
+  </div>
+</div>
+
+    <!-- Background Color -->
+    <div class="form-section">
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="bgEnabled" (change)="applyBackground()" />
+    Enable Background
+  </label>
+
+  <div *ngIf="bgEnabled" class="input-group">
+    <input type="color" [(ngModel)]="bgColor" (change)="applyBackground()" class="color-input" />
+
+    <label>Transparency: {{ bgTransparency }}%</label>
+    <input type="range" min="0" max="100" [(ngModel)]="bgTransparency" (input)="applyBackground()" />
+
+    <label class="checkbox-label">
+      <input type="checkbox" [(ngModel)]="bgBorderEnabled" (change)="applyBackground()" />
+      Border
+    </label>
+
+    <div *ngIf="bgBorderEnabled" class="input-group">
+      <input type="color" [(ngModel)]="bgBorderColor" (change)="applyBackground()" class="color-input" />
+      <input type="number" [(ngModel)]="bgBorderWidth" min="1" max="10" (input)="applyBackground()" class="form-input number-input" />
+    </div>
+
+    <button (click)="resetBackground()" class="reset-btn">Reset</button>
+  </div>
+</div>
+
+
+    <!-- Plot Area Size -->
+    <div class="form-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="plotAreaEnabled" (change)="onTogglePlotArea()" />
+        Adjust Plot Area Size
+      </label>
+      <div *ngIf="plotAreaEnabled" class="input-group">
+        <div class="range-input-group">
+          <input type="number" [(ngModel)]="plotAreaPercent" placeholder="Size %" min="10" max="200" step="5"
+            class="form-input number-input" />
+          <span class="input-suffix">%</span>
+        </div>
+        <button (click)="applyPlotArea()" class="apply-btn">Apply</button>
+      </div>
+    </div>
+
+    <!-- Data Colors -->
+    <div class="form-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="dataColorsEnabled" (change)="onToggleDataColors()" />
+        Enable Data Colors
+      </label>
+
+      <div *ngIf="dataColorsEnabled" class="color-list">
+        <div *ngFor="let color of dataColors; let i = index" class="color-row">
+          <label>Point {{ i + 1 }}:</label>
+          <input type="color" [(ngModel)]="dataColors[i]" (change)="applyDataColors()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="highlightEnabled" (change)="onToggleHighlight()" />
+    Enable Highlight
+  </label>
+
+  <div *ngIf="highlightEnabled" class="input-group">
+    
+    <!-- Condition Configuration -->
+    <div class="highlight-condition-config">
+      <h4>Highlight Conditions</h4>
+      
+      <select [(ngModel)]="highlightCondition" (change)="onHighlightConditionChange()" class="form-input">
+        <option value="above">Values Above Threshold</option>
+        <option value="below">Values Below Threshold</option>
+        <option value="equal">Values Equal to Threshold</option>
+        <option value="top">Top N Values</option>
+        <option value="bottom">Bottom N Values</option>
+      </select>
+
+      <!-- Threshold Value (for above/below/equal conditions) -->
+      <div *ngIf="highlightCondition === 'above' || highlightCondition === 'below' || highlightCondition === 'equal'" 
+           class="threshold-input">
+        <label>Threshold Value:</label>
+        <input type="number" [(ngModel)]="highlightValue" (input)="applyHighlightConfig()" 
+               class="form-input number-input" step="0.1" />
+      </div>
+
+      <!-- Count (for top/bottom N conditions) -->
+      <div *ngIf="highlightCondition === 'top' || highlightCondition === 'bottom'" 
+           class="count-input">
+        <label>Number of Items:</label>
+        <input type="number" [(ngModel)]="highlightCount" (input)="applyHighlightConfig()" 
+               min="1" max="10" class="form-input number-input" />
+      </div>
+
+      <!-- Condition Preview -->
+      <div class="condition-preview">
+        <small>Will highlight: {{ getConditionDescription() }}</small>
+      </div>
+    </div>
+
+    <!-- Visual Style Configuration -->
+    <div class="highlight-visual-config">
+      <h4>Visual Settings</h4>
+      
+      <!-- Highlight Color -->
+      <div class="color-config">
+        <label>Highlight Color:</label>
+        <input type="color" [(ngModel)]="highlightColor" (change)="applyHighlightConfig()" 
+               class="color-input" />
+      </div>
+
+      <!-- Opacity -->
+      <div class="opacity-config">
+        <label>Opacity: {{ highlightOpacity }}%</label>
+        <input type="range" min="10" max="100" [(ngModel)]="highlightOpacity" 
+               (input)="applyHighlightConfig()" class="range-input" />
+      </div>
+
+      <!-- Border Settings -->
+      <div class="border-config">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="highlightBorderEnabled" (change)="applyHighlightConfig()" />
+          Enable Border
+        </label>
+        
+        <div *ngIf="highlightBorderEnabled" class="border-controls">
+          <input type="color" [(ngModel)]="highlightBorderColor" (change)="applyHighlightConfig()" 
+                 class="color-input" />
+          <input type="number" [(ngModel)]="highlightBorderWidth" (input)="applyHighlightConfig()" 
+                 min="1" max="8" class="form-input number-input" />
+        </div>
+      </div>
+
+      <!-- Stroke Settings -->
+      <div class="stroke-config">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="highlightStrokeEnabled" (change)="applyHighlightConfig()" />
+          Enable Stroke
+        </label>
+        
+        <div *ngIf="highlightStrokeEnabled" class="stroke-controls">
+          <input type="color" [(ngModel)]="highlightStrokeColor" (change)="applyHighlightConfig()" 
+                 class="color-input" />
+          <input type="number" [(ngModel)]="highlightStrokeWidth" (input)="applyHighlightConfig()" 
+                 min="1" max="5" class="form-input number-input" />
+        </div>
+      </div>
+
+      <!-- Animation Toggle -->
+      <div class="animation-config">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="highlightAnimationEnabled" (change)="applyHighlightConfig()" />
+          Enable Animation
+        </label>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="highlight-actions">
+      <button (click)="applyHighlightConfig()" class="apply-btn">Apply Highlight Settings</button>
+      <button (click)="resetHighlightFormatting()" class="reset-btn">Reset to Default</button>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</div>

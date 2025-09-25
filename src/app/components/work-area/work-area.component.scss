@@ -1,0 +1,18 @@
+.chart-container{
+    padding-top: 10px;
+    padding-left: 500px;
+}
+
+.export-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background: #125ea4;
+  }
+}
